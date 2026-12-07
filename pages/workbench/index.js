@@ -16,9 +16,7 @@ Page({
     this.setData({ statusBar: wx.getSystemInfoSync().statusBarHeight || 20 });
   },
 
-  onShow() {
-    this.refresh();
-  },
+  onShow() { this.refresh(); },
 
   refresh() {
     const st = store.getState();
@@ -43,34 +41,17 @@ Page({
     this.refresh();
   },
 
-  switchTab(e) {
-    this.setData({ tab: e.currentTarget.dataset.tab });
-  },
+  switchTab(e) { this.setData({ tab: e.currentTarget.dataset.tab }); },
 
   goPerson(e) {
     wx.navigateTo({ url: '/pages/person/detail?name=' + encodeURIComponent(e.currentTarget.dataset.name) });
   },
 
-  goRecords() {
-    wx.switchTab({ url: '/pages/records/index' });
-  },
+  goRecords() { wx.switchTab({ url: '/pages/records/index' }); },
 
-  goBatch() {
-    wx.navigateTo({ url: '/pages/batch/index' });
-  },
-
-  invite() {
-    wx.showModal({
-      title: '邀请家人加入',
-      content: '把邀请码发给家人，对方输入即可共用这本礼账。邀请码：J7K2-8QX5（7 天内有效）',
-      confirmText: '复制邀请码',
-      success: (res) => {
-        if (res.confirm) wx.setClipboardData({ data: 'J7K2-8QX5' });
-      }
-    });
-  },
+  goBatch() { wx.navigateTo({ url: '/pages/batch/index' }); },
 
   onShareAppMessage() {
-    return { title: this.data.bookName + ' · 一起记礼账', path: '/pages/workbench/index' };
+    return { title: this.data.bookName + ' · 我的礼账', path: '/pages/workbench/index' };
   }
 });

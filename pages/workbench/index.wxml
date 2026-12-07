@@ -10,7 +10,6 @@
       </view>
     </picker>
     <view class="hd-right">
-      <view class="invite" bindtap="invite">＋ 邀请加入账本</view>
       <view class="avatar">我</view>
     </view>
   </view>
