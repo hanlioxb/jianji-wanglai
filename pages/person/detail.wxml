@@ -1,0 +1,63 @@
+<view class="page">
+  <view style="height: {{statusBar}}px;"></view>
+
+  <view class="hd">
+    <view class="back" bindtap="back">‹</view>
+    <text class="title">亲友往来</text>
+  </view>
+
+  <view class="card head-card">
+    <view class="who">
+      <view class="avatar-lg">{{detail.name[0]}}</view>
+      <view class="who-info">
+        <text class="name">{{detail.name}}</text>
+        <text class="sub">{{detail.count}} 笔往来</text>
+      </view>
+    </view>
+    <view class="three">
+      <view class="cell">
+        <text class="label">累计收礼</text>
+        <text class="num v in">{{detail.inText}}</text>
+      </view>
+      <view class="cell">
+        <text class="label">累计送礼</text>
+        <text class="num v out">{{detail.outText}}</text>
+      </view>
+      <view class="cell">
+        <text class="label">净额</text>
+        <text class="num v {{detail.netPositive ? 'pos' : 'neg'}}">{{detail.netText}}</text>
+      </view>
+    </view>
+    <view class="concl">
+      {{detail.netPositive ? '对方在你这边还欠着人情' : '你还欠着对方人情'}}
+    </view>
+  </view>
+
+  <view class="switch-row">
+    <view class="seg">
+      <view class="seg-item {{filter === 'all' ? 'on' : ''}}" data-f="all" bindtap="setFilter">全部</view>
+      <view class="seg-item {{filter === 'in' ? 'on' : ''}}" data-f="in" bindtap="setFilter">收礼</view>
+      <view class="seg-item {{filter === 'out' ? 'on' : ''}}" data-f="out" bindtap="setFilter">送礼</view>
+    </view>
+    <text class="sort-tip">按日期倒序</text>
+  </view>
+
+  <view class="timeline">
+    <view class="tl-item" wx:for="{{detail.rows}}" wx:key="id">
+      <view class="tl-dot {{item.direction === 'in' ? 'dot-in' : 'dot-out'}}"></view>
+      <view class="tl-body">
+        <view class="tl-line">
+          <text class="tl-item-name">{{item.item}}</text>
+          <text class="num tl-amount {{item.direction === 'in' ? 'in' : 'out'}}">{{item.amountText}}</text>
+        </view>
+        <text class="tl-date">{{item.date}} · {{item.tag}}</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{detail.rows.length === 0}}">还没有这一类的记录</view>
+  </view>
+
+  <view class="fab" bindtap="goBatch">
+    <text class="fab-plus">＋</text>
+    <text class="fab-text">给他记一笔</text>
+  </view>
+</view>
