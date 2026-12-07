@@ -1,0 +1,68 @@
+<view class="page">
+  <view style="height: {{statusBar}}px;"></view>
+  <view class="hd">
+    <view class="back" bindtap="back">✕</view>
+    <text class="title">批量记礼</text>
+  </view>
+
+  <view class="card form">
+    <view class="label">礼项</view>
+    <view class="chips">
+      <view class="chip {{item === it.key ? 'on' : ''}}" wx:for="{{items}}" wx:key="key" data-k="{{it.key}}" bindtap="chooseItem">
+        {{it.icon}} {{it.key}}
+      </view>
+    </view>
+
+    <view class="label">日期</view>
+    <picker mode="date" value="{{date}}" bindchange="onDate">
+      <view class="date-box">{{date}} ⌄</view>
+    </picker>
+
+    <view class="label">默认方向</view>
+    <view class="seg">
+      <view class="seg-item {{direction === 'in' ? 'on' : ''}}" data-d="in" bindtap="setDirection">收礼</view>
+      <view class="seg-item {{direction === 'out' ? 'on' : ''}}" data-d="out" bindtap="setDirection">送礼</view>
+    </view>
+
+    <view class="label-row">
+      <text class="label">粘贴名单</text>
+      <text class="demo" bindtap="pasteDemo">填入示例</text>
+    </view>
+    <textarea
+      class="ta"
+      value="{{text}}"
+      bindinput="onText"
+      placeholder="一行一个：张三 800\n李四 -600（负数表示送礼）\n也可写成：张三 800 婚礼 2026-06-17"
+      placeholder-class="ph"
+      maxlength="-1"
+    />
+  </view>
+
+  <view class="card preview" wx:if="{{parsedCount > 0 || fail.length > 0}}">
+    <view class="preview-hd">
+      <text class="preview-title">解析预览（{{parsedCount}} 条）</text>
+      <text class="preview-sub" wx:if="{{fail.length > 0}}">另有 {{fail.length}} 行没认出来</text>
+    </view>
+    <view class="pl" wx:for="{{parsed}}" wx:key="lineNo">
+      <text class="pl-name">{{item.person}}</text>
+      <text class="pl-item">{{item.item}} · {{item.date}}</text>
+      <text class="num pl-amount {{item.direction === 'in' ? 'in' : 'out'}}">{{item.amountText}}</text>
+    </view>
+    <view class="pl fail" wx:for="{{fail}}" wx:key="lineNo">
+      <text class="pl-name">第 {{item.lineNo}} 行</text>
+      <text class="pl-item">{{item.raw}}</text>
+      <text class="pl-amount bad">{{item.reason}}</text>
+    </view>
+  </view>
+
+  <view class="btn {{parsedCount === 0 ? 'btn-off' : ''}}" bindtap="confirmImport">
+    确认导入（{{parsedCount}} 条）
+  </view>
+
+  <view class="divider">或者，单条记一笔</view>
+  <view class="card single">
+    <input class="sl-input" placeholder="姓名" placeholder-class="ph" value="{{singleName}}" bindinput="onSingleName" />
+    <input class="sl-input" type="digit" placeholder="金额（负数=送礼）" placeholder-class="ph" value="{{singleAmount}}" bindinput="onSingleAmount" />
+    <view class="sl-btn" bindtap="addSingle">记下</view>
+  </view>
+</view>
