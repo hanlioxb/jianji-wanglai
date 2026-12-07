@@ -14,29 +14,18 @@
     </view>
   </view>
 
-  <view class="label">账本成员</view>
-  <view class="card">
-    <view class="row" wx:for="{{members}}" wx:key="name">
-      <view class="avatar-sm">{{item.name[0]}}</view>
-      <view class="info">
-        <text class="name">{{item.name}}</text>
-        <text class="sub">{{item.owner ? '账本创建人' : '通过邀请加入'}}</text>
-      </view>
-      <text class="role {{item.role === '只读' ? 'readonly' : ''}}">{{item.role}}</text>
-    </view>
-    <view class="row invite-row" bindtap="invite">
-      <text class="invite-text">＋ 邀请家人加入账本</text>
-    </view>
-  </view>
-
   <view class="label">数据</view>
   <view class="card">
+    <view class="row" bindtap="exportData">
+      <text class="name">导出礼账（复制文本）</text>
+      <text class="arrow">›</text>
+    </view>
     <view class="row" bindtap="reset">
       <text class="name danger">重置示例数据</text>
       <text class="arrow">›</text>
     </view>
   </view>
 
-  <view class="foot">简记往来 · 工作台模板复刻</view>
-  <view class="foot">数据只存在本机，接后端后即可多端同步</view>
+  <view class="foot">简记往来 · 工作台复刻（单人版）</view>
+  <view class="foot">数据只存在本机，建议定期导出备份</view>
 </view>

@@ -1,7 +1,7 @@
 const store = require('../../utils/store.js');
 
 Page({
-  data: { statusBar: 20, books: [], activeId: '', members: [] },
+  data: { statusBar: 20, books: [], activeId: '' },
 
   onLoad() {
     this.setData({ statusBar: wx.getSystemInfoSync().statusBarHeight || 20 });
@@ -13,25 +13,27 @@ Page({
     const st = store.getState();
     this.setData({
       books: st.books.filter((b) => b.type !== 'daily'),
-      activeId: st.activeBookId,
-      members: [
-        { name: '我', role: '编辑', owner: true },
-        { name: '李秀兰', role: '编辑', owner: false },
-        { name: '张建国', role: '只读', owner: false }
-      ]
+      activeId: st.activeBookId
     });
   },
 
   chooseBook(e) {
-    store.setActiveBook(e.currentTarget.dataset.id);
+    const id = e.currentTarget.dataset.id;
+    store.setActiveBook(id);
     this.load();
     wx.showToast({ title: '已切换账本', icon: 'none' });
   },
 
-  invite() {
+  exportData() {
+    const st = store.getState();
+    const book = st.books.find((b) => b.id === st.activeBookId);
+    const rows = st.records
+      .filter((r) => r.bookId === st.activeBookId)
+      .sort((a, b) => (a.date < b.date ? 1 : -1))
+      .map((r) => [r.date, r.item, r.person, (r.direction === 'in' ? '收' : '送') + r.amount].join(' '));
     wx.setClipboardData({
-      data: 'J7K2-8QX5',
-      success: () => wx.showToast({ title: '邀请码已复制', icon: 'none' })
+      data: (book ? book.name : '礼账') + '\n' + rows.join('\n'),
+      success: () => wx.showToast({ title: '已复制 ' + rows.length + ' 条', icon: 'none' })
     });
   },
 
