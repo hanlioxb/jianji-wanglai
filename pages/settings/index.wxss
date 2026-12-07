@@ -1,0 +1,20 @@
+.page { min-height: 100vh; padding: 0 28rpx 80rpx; box-sizing: border-box; }
+.hd { padding: 26rpx 4rpx 22rpx; }
+.title { font-size: 40rpx; font-weight: 600; }
+.label { font-size: 22rpx; color: #A6AEB8; margin: 30rpx 8rpx 14rpx; }
+.card { padding: 0 24rpx; }
+.row { display: flex; align-items: center; padding: 24rpx 0; border-bottom: 1rpx solid #F4F6F8; }
+.row:last-child { border-bottom: none; }
+.book-icon { width: 64rpx; height: 64rpx; border-radius: 16rpx; background: #EDF0F3; color: #46525F; font-size: 26rpx; display: flex; align-items: center; justify-content: center; margin-right: 18rpx; }
+.info { flex: 1; }
+.name { display: block; font-size: 28rpx; }
+.sub { display: block; font-size: 22rpx; color: #A6AEB8; margin-top: 6rpx; }
+.check { color: #2E7D6B; font-size: 30rpx; }
+.avatar-sm { width: 64rpx; height: 64rpx; border-radius: 50%; background: #EDF0F3; color: #46525F; font-size: 24rpx; display: flex; align-items: center; justify-content: center; margin-right: 18rpx; }
+.role { font-size: 22rpx; color: #5C6B7A; }
+.role.readonly { color: #A6AEB8; }
+.invite-row { justify-content: center; }
+.invite-text { font-size: 26rpx; color: #3E5871; }
+.danger { color: #B4564B; flex: 1; }
+.arrow { color: #C2C9D2; font-size: 28rpx; }
+.foot { text-align: center; font-size: 20rpx; color: #BFC5CD; line-height: 1.9; margin-top: 20rpx; }
