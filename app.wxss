@@ -1,0 +1,27 @@
+/* 全局样式：克制的灰白底 + 深墨蓝主色，圆角 24rpx 卡片 */
+page {
+  background: #F4F5F7;
+  color: #1F2731;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(31, 39, 49, 0.04);
+}
+
+.muted { color: #9AA3AE; }
+.primary { color: #2C3A47; }
+
+.num {
+  font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
+}
+
+.cell {
+  flex: 1;
+  text-align: center;
+}

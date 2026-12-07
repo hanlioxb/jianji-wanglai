@@ -1,0 +1,30 @@
+{
+  "pages": [
+    "pages/workbench/index",
+    "pages/records/index",
+    "pages/person/index",
+    "pages/person/detail",
+    "pages/batch/index",
+    "pages/settings/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#F4F5F7",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": false,
+    "color": "#9AA3AE",
+    "selectedColor": "#2C3A47",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/workbench/index", "text": "工作台" },
+      { "pagePath": "pages/records/index", "text": "礼账" },
+      { "pagePath": "pages/person/index", "text": "名单" },
+      { "pagePath": "pages/settings/index", "text": "设置" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

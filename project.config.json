@@ -1,0 +1,23 @@
+{
+  "description": "简记往来 · 工作台（模板复刻）",
+  "packOptions": { "ignore": [{ "type": "file", "value": "preview.html" }] },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true,
+    "coverView": true,
+    "nodeModules": false,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "scopeDataCheck": false,
+    "useCompilerModule": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.5",
+  "appid": "touristappid",
+  "projectname": "jianji-wanglai",
+  "condition": {}
+}
