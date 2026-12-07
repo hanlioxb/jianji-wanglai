@@ -1,0 +1,27 @@
+<view class="page">
+  <view style="height: {{statusBar}}px;"></view>
+  <view class="hd">
+    <text class="title">名单</text>
+    <text class="count">{{total}} 位亲友</text>
+  </view>
+
+  <view class="search">
+    <text class="search-icon">🔍</text>
+    <input placeholder="搜索亲友姓名" value="{{keyword}}" bindinput="onSearch" placeholder-class="ph" />
+  </view>
+
+  <view class="card list">
+    <view class="row" wx:for="{{list}}" wx:key="key" data-name="{{item.key}}" bindtap="goPerson">
+      <view class="avatar-sm">{{item.initial}}</view>
+      <view class="info">
+        <text class="name">{{item.key}}</text>
+        <text class="sub">{{item.relation}} · {{item.countText}}</text>
+      </view>
+      <view class="right">
+        <text class="num net {{item.netPositive ? 'pos' : 'neg'}}">{{item.netText}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{list.length === 0}}">没找到这个人</view>
+  </view>
+</view>
