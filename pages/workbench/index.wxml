@@ -1,0 +1,106 @@
+<view class="page">
+  <view style="height: {{statusBar}}px;"></view>
+
+  <view class="hd">
+    <picker mode="selector" range="{{books}}" range-key="name" value="{{bookIndex}}" bindchange="onBookChange">
+      <view class="hd-left">
+        <text class="chev-l">‹</text>
+        <text class="book-name">{{bookName}}</text>
+        <text class="chev">⌄</text>
+      </view>
+    </picker>
+    <view class="hd-right">
+      <view class="invite" bindtap="invite">＋ 邀请加入账本</view>
+      <view class="avatar">我</view>
+    </view>
+  </view>
+
+  <view class="card summary">
+    <view class="sum-row">
+      <view class="cell">
+        <text class="label">总收礼</text>
+        <text class="num value in">{{sum.totalInText}}</text>
+      </view>
+      <view class="cell">
+        <text class="label">总送礼</text>
+        <text class="num value out">{{sum.totalOutText}}</text>
+      </view>
+      <view class="cell">
+        <text class="label">净额</text>
+        <text class="num value {{sum.netPositive ? 'pos' : 'neg'}}">{{sum.netText}}</text>
+      </view>
+    </view>
+    <view class="sum-foot">
+      <text>共 {{sum.totalCount}} 笔往来</text>
+      <text>收礼 {{sum.inCount}} 笔 · 送礼 {{sum.outCount}} 笔</text>
+    </view>
+  </view>
+
+  <view class="switch-row">
+    <view class="seg">
+      <view class="seg-item {{tab === 'item' ? 'on' : ''}}" data-tab="item" bindtap="switchTab">按礼项</view>
+      <view class="seg-item {{tab === 'person' ? 'on' : ''}}" data-tab="person" bindtap="switchTab">按亲友</view>
+    </view>
+    <text class="sort-tip">按收礼总额从多到少</text>
+  </view>
+
+  <block wx:if="{{tab === 'item'}}">
+    <view class="card item-card" wx:for="{{itemList}}" wx:key="key">
+      <view class="item-hd">
+        <view class="item-title">
+          <text class="item-icon">{{item.icon}}</text>
+          <text class="item-name">{{item.key}}</text>
+        </view>
+        <view class="item-more" bindtap="goRecords">{{item.countText}} <text class="arrow">›</text></view>
+      </view>
+      <view class="item-body">
+        <view class="cell">
+          <text class="sub">{{item.inCountText}}</text>
+          <text class="num v in">{{item.inText}}</text>
+        </view>
+        <view class="cell">
+          <text class="sub">{{item.outCountText}}</text>
+          <text class="num v out">{{item.outText}}</text>
+        </view>
+        <view class="cell">
+          <text class="sub">净额</text>
+          <text class="num v {{item.netPositive ? 'pos' : 'neg'}}">{{item.netText}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{tab === 'person'}}">
+    <view class="card person-card" wx:for="{{personList}}" wx:key="key" data-name="{{item.key}}" bindtap="goPerson">
+      <view class="person-hd">
+        <view class="avatar-sm">{{item.initial}}</view>
+        <view class="person-info">
+          <text class="person-name">{{item.key}}</text>
+          <text class="person-sub">{{item.relation}} · {{item.countText}}</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+      <view class="person-body">
+        <view class="cell">
+          <text class="sub">收礼</text>
+          <text class="num v in">{{item.inText}}</text>
+        </view>
+        <view class="cell">
+          <text class="sub">送礼</text>
+          <text class="num v out">{{item.outText}}</text>
+        </view>
+        <view class="cell">
+          <text class="sub">净额</text>
+          <text class="num v {{item.netPositive ? 'pos' : 'neg'}}">{{item.netText}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="list-end">共 {{sum.totalCount}} 笔 · 数据存在本机</view>
+
+  <view class="fab" bindtap="goBatch">
+    <text class="fab-plus">＋</text>
+    <text class="fab-text">记礼</text>
+  </view>
+</view>
